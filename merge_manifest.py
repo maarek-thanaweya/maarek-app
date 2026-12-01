@@ -25,11 +25,10 @@ for m in sorted(glob.glob('/tmp/aars/flat/*/AndroidManifest.xml')):
         comps[key]=xml
 add=''
 for p in sorted(perms): add+='  <uses-permission android:name="%s"/>\n'%p
-add+='    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-1536473711542595~6031373994"/>\n'
 for xml in comps.values(): add+='    '+xml+'\n'
 merged=base.replace('  <application','%s  <application'%add.replace('    <','XXXX',0),1)
 # insert permissions before <application, components inside application
 merged=base.replace('  <application',''.join('  <uses-permission android:name="%s"/>\n'%p for p in sorted(perms))+'  <application',1)
-merged=merged.replace('    <activity android:name=".MainActivity"','    <meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-1536473711542595~6031373994"/>\n'+''.join('    '+x+'\n' for x in comps.values())+'    <activity android:name=".MainActivity"',1)
+merged=merged.replace('    <activity android:name=".MainActivity"',''.join('    '+x+'\n' for x in comps.values())+'    <activity android:name=".MainActivity"',1)
 open(sys.argv[1],'w',encoding='utf-8').write(merged)
 print("merged manifest ->",sys.argv[1],"comps:",len(comps),"perms:",len(perms))
