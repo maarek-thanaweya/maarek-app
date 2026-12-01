@@ -7,6 +7,9 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
+import com.startapp.sdk.adsbase.StartAppAd;
+import com.startapp.sdk.adsbase.StartAppSDK;
+import com.startapp.sdk.adsbase.adlisteners.AdDisplayListener;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
@@ -16,18 +19,13 @@ import android.content.Intent;
 import android.net.Uri;
 import android.content.pm.PackageInfo;
 import android.webkit.WebViewClient;
-import com.google.android.gms.ads.AdError;
-import com.google.android.gms.ads.AdRequest;
-import com.google.android.gms.ads.FullScreenContentCallback;
-import com.google.android.gms.ads.LoadAdError;
-import com.google.android.gms.ads.MobileAds;
-import com.google.android.gms.ads.interstitial.InterstitialAd;
-import com.google.android.gms.ads.interstitial.InterstitialAdLoadCallback;
 
 public class MainActivity extends Activity {
     private WebView web;
-    private InterstitialAd interstitial;
-    private static final String INTERSTITIAL_ID = "ca-app-pub-1536473711542595/6793404283";
+    private StartAppAd interstitial;
+    private boolean adsReady = false;
+    private static final String STARTIO_APP_ID = "211339938";
+    private static final boolean TEST_ADS = false;
 
     @Override
     protected void onCreate(Bundle b) {
@@ -61,18 +59,22 @@ public class MainActivity extends Activity {
         } catch (Exception e) { }
         web.addJavascriptInterface(new Bridge(), "AndroidApp");
         web.loadUrl("file:///android_asset/index.html?vc=" + vc);
-        MobileAds.initialize(this, null);
-        loadInterstitial();
+        try {
+            if (android.os.Build.VERSION.SDK_INT >= 23) {
+                StartAppSDK.setTestAdsEnabled(TEST_ADS);
+                StartAppSDK.init(this, STARTIO_APP_ID, false);
+                adsReady = true;
+                loadInterstitial();
+            }
+        } catch (Throwable t) { adsReady = false; }
     }
 
     private void loadInterstitial() {
-        InterstitialAd.load(this, INTERSTITIAL_ID, new AdRequest.Builder().build(),
-            new InterstitialAdLoadCallback() {
-                @Override
-                public void onAdLoaded(InterstitialAd ad) { interstitial = ad; }
-                @Override
-                public void onAdFailedToLoad(LoadAdError e) { interstitial = null; }
-            });
+        if (!adsReady) return;
+        try {
+            interstitial = new StartAppAd(this);
+            interstitial.loadAd(StartAppAd.AdMode.AUTOMATIC);
+        } catch (Throwable t) { interstitial = null; }
     }
 
     class Bridge {
@@ -81,14 +83,15 @@ public class MainActivity extends Activity {
             runOnUiThread(new Runnable() {
                 @Override
                 public void run() {
-                    if (interstitial == null) { loadInterstitial(); return; }
-                    interstitial.setFullScreenContentCallback(new FullScreenContentCallback() {
-                        @Override
-                        public void onAdDismissedFullScreenContent() { interstitial = null; loadInterstitial(); }
-                        @Override
-                        public void onAdFailedToShowFullScreenContent(AdError e) { interstitial = null; loadInterstitial(); }
-                    });
-                    interstitial.show(MainActivity.this);
+                    try {
+                        if (interstitial == null || !interstitial.isReady()) { loadInterstitial(); return; }
+                        interstitial.showAd(new AdDisplayListener() {
+                            @Override public void adHidden(com.startapp.sdk.adsbase.Ad ad) { loadInterstitial(); }
+                            @Override public void adDisplayed(com.startapp.sdk.adsbase.Ad ad) { }
+                            @Override public void adClicked(com.startapp.sdk.adsbase.Ad ad) { }
+                            @Override public void adNotDisplayed(com.startapp.sdk.adsbase.Ad ad) { loadInterstitial(); }
+                        });
+                    } catch (Throwable t) { }
                 }
             });
         }
