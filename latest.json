@@ -1,6 +1,6 @@
 {
-  "versionCode": 11,
-  "versionName": "2.7",
-  "apk": "https://github.com/maarek-thanaweya/maarek-app/releases/download/v2.7/maarek-thanaweya-2.7.apk",
-  "notes": "شلنا الكود المزيّف من كارت غرفة أصحاب + زرار في الإعدادات تشوف بيه لو فيه نسخة أحدث"
+  "versionCode": 12,
+  "versionName": "2.8",
+  "apk": "https://github.com/maarek-thanaweya/maarek-app/releases/download/v2.8/maarek-thanaweya-2.8.apk",
+  "notes": "إصلاح الوميض في كل التطبيق: القوائم والشاشات مبقتش بتختفي وترجع تظهر"
 }
