@@ -16,7 +16,7 @@ var APP=$('#app');
   }});
 })();
 var KEY='mb_v1';
-var VER='2.8';
+var VER='2.9';
 var SUBJ={mx:{n:'أونلاين',lim:15},ar:{n:'عربي',lim:15},hi:{n:'تاريخ',lim:15},en:{n:'إنجليزي',lim:15},ma:{n:'رياضة',lim:30}};
 var ORDER=['ar','hi','ma','en'];
 var RANKS=[{n:'برونز',c:'#d98b4a'},{n:'فضي',c:'#c4ccdb'},{n:'ذهبي',c:'#ffc83a'},{n:'بلاتيني',c:'#5ee0d0'},{n:'ماسي',c:'#7aa7ff'}];
