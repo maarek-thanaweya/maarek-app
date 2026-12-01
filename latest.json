@@ -1,6 +1,6 @@
 {
-  "versionCode": 12,
-  "versionName": "2.8",
-  "apk": "https://github.com/maarek-thanaweya/maarek-app/releases/download/v2.8/maarek-thanaweya-2.8.apk",
-  "notes": "إصلاح الوميض في كل التطبيق: القوائم والشاشات مبقتش بتختفي وترجع تظهر"
+ "versionCode": 13,
+ "versionName": "2.9",
+ "apk": "https://github.com/maarek-thanaweya/maarek-app/releases/download/v2.9/maarek-thanaweya-2.9.apk",
+ "notes": "الإعلانات دلوقتي من شركة Start.io، وحجم التطبيق أصغر"
 }
