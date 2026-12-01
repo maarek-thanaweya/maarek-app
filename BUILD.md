@@ -14,7 +14,7 @@ Plain-HTML/JS app in a thin Java WebView shell (assets/ = the web app, src/ = Ma
 - scripts/: build_stage1.sh, d8loop.sh, build_stage3.sh, merge_manifest.py, gen_r.py, strip_r.py.
 
 ## Build steps (run from ~/app)
-1. Bump version: AndroidManifest.xml (versionCode, versionName), `var VER` in assets/app.js, `--version-code N --version-name X.Y` in scripts/build_stage1.sh, output file name in build_stage3.sh. versionCode MUST increase every release (last: 10 / 2.6).
+1. Bump version: AndroidManifest.xml (versionCode, versionName), `var VER` in assets/app.js, `--version-code N --version-name X.Y` in scripts/build_stage1.sh, output file name in build_stage3.sh. versionCode MUST increase every release (last: 12 / 2.8).
 2. `python3 merge_manifest.py out/AndroidManifest.merged.xml` (if needed), then sed the versionCode/versionName inside out/AndroidManifest.merged.xml.
 3. `bash scripts/build_stage1.sh` - aapt2 compile+link, R.java generation, javac (~6s). Wipes out/dex.
 4. `bash scripts/d8loop.sh` - per-jar dex into out/dparts (resumable, cached).
@@ -44,3 +44,11 @@ Plain-HTML/JS app in a thin Java WebView shell (assets/ = the web app, src/ = Ma
 
 ## Previews
 - ~/shots/*.js: puppeteer scripts that stub XHR and screenshot assets/index.html at 412x915 @2x. These are renders, not a real device.
+
+## Rebuilding the dependency tree (from v2.7 work)
+- Resolve play-services-ads 23.6.0 transitively from Google Maven (dl.google.com/dl/android/maven2) and Maven Central. Download each artifact: AARs are unzipped to /tmp/aars/flat/<name>/ (res, AndroidManifest.xml, classes.jar); plain jars (guava, kotlin-stdlib, coroutines, annotations, room-common, lifecycle-common, collection, core-common, annotation, concurrent-futures, failureaccess) go to /tmp/aars/jars/.
+- scripts: strip_r.py rebuilds jars_clean/ from those two folders (it deletes jars_clean first), so put plain jars in /tmp/aars/jars, not jars_clean. listenablefuture-9999 is skipped on purpose.
+- Sanity check: the built APK should have classes.dex plus classes2.dex (about 7.7 MB + 5.5 MB). A single small dex means guava/kotlin are missing.
+- android.jar for android-34: dl.google.com/android/repository/platform-34-ext7_r02.zip. Build-tools 34.0.0: build-tools_r34-linux.zip. JDK 17 (Temurin).
+- Signing: export MAAREK_KS_PASS from the vault password, decode the keystore to ~/maarek.jks, run build_stage3.sh, then delete both.
+- Publish: GitHub web UI (new release, upload the APK, tag vX.Y), then edit latest.json. Upload names the asset with a "1-" prefix, so rename the asset field to maarek-thanaweya-X.Y.apk before publishing.
