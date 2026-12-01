@@ -1,6 +1,6 @@
 {
-  "versionCode": 8,
-  "versionName": "2.4",
-  "apk": "https://github.com/maarek-thanaweya/maarek-app/releases/download/v2.4/maarek-thanaweya-2.4.apk",
-  "notes": "اسم وأيقونة جديدة: دماغ بدماغ + حسابات (تسجيل/دخول/ضيف) + مزامنة التقدم سحابيًا + صفحة إعدادات كاملة"
+  "versionCode": 9,
+  "versionName": "2.5",
+  "apk": "https://github.com/maarek-thanaweya/maarek-app/releases/download/v2.5/maarek-thanaweya-2.5.apk",
+  "notes": "إعلانات بين المعارك (كل مباراتين) + حركات في التطبيق كله + اسم المستخدم بحروف إنجليزية وأرقام فقط + زر إظهار/إخفاء كلمة المرور + زر إعدادات أصغر"
 }
