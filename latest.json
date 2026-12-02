@@ -1,6 +1,6 @@
 {
-  "versionCode": 15,
-  "versionName": "3.1",
-  "apk": "https://github.com/maarek-thanaweya/maarek-app/releases/download/v3.1/maarek-thanaweya-3.1.apk",
-  "notes": "تحسينات أمان الدعم الفني (لينكات الصور بتنتهي بعد ساعة) وتنبيه عدم إرسال بيانات شخصية"
+  "versionCode": 16,
+  "versionName": "3.2",
+  "apk": "https://github.com/maarek-thanaweya/maarek-app/releases/download/v3.2/maarek-thanaweya-3.2.apk",
+  "notes": "تحسينات داخلية وتشخيص مخفي للإعلانات"
 }
