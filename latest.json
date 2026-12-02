@@ -1,6 +1,6 @@
 {
- "versionCode": 13,
- "versionName": "2.9",
- "apk": "https://github.com/maarek-thanaweya/maarek-app/releases/download/v2.9/maarek-thanaweya-2.9.apk",
- "notes": "الإعلانات دلوقتي من شركة Start.io، وحجم التطبيق أصغر"
+ "versionCode": 14,
+ "versionName": "3.0",
+ "apk": "https://github.com/maarek-thanaweya/maarek-app/releases/download/v3.0/maarek-thanaweya-3.0.apk",
+ "notes": "زرار الإبلاغ عن الأسئلة، كارت مشاركة النتيجة، والدعم الفني (شات مع صور وفيديو)"
 }
